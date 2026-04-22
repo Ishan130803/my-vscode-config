@@ -1,0 +1,834 @@
+[
+/***************************** 
+ * Resizing various windows
+ *****************************/
+  // Resizing splits
+  {
+    "key": "alt+;",
+    "command": "workbench.action.increaseViewWidth", 
+    "when": "editorFocus && !(sideBarFocus || chatInputHasFocus || panelFocus)"
+  },
+  {
+    "key": "alt+shift+;",
+    "command": "workbench.action.decreaseViewWidth", 
+    "when": "editorFocus && !(sideBarFocus || chatInputHasFocus || panelFocus)"
+  },
+  {
+    "key": "alt+;",
+    "command": "workbench.action.increaseViewSize", 
+    "when": "!editorFocus && (sideBarFocus || chatInputHasFocus || panelFocus || terminalFocus)"
+  },
+  {
+    "key": "alt+shift+;",
+    "command": "workbench.action.decreaseViewSize", 
+    "when": "!editorFocus && (sideBarFocus || chatInputHasFocus || panelFocus || terminalFocus)"
+  },
+  {
+    "key": "alt+'",
+    "command": "workbench.action.increaseViewHeight"
+  },
+  {
+    "key": "alt+shift+'",
+    "command": "workbench.action.decreaseViewHeight"
+  },
+
+  // terminal resizing
+  {
+    "key": "alt+'",
+    "command": "workbench.action.terminal.resizePaneUp",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+shift+'",
+    "command": "workbench.action.terminal.resizePaneDown",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+;",
+    "command": "workbench.action.terminal.resizePaneLeft",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+shift+;",
+    "command": "workbench.action.terminal.resizePaneRight",
+    "when": "terminalFocus",
+  },
+
+  // Sidebar resizing
+  {
+    "key": "alt+;",
+    "command": "workbench.action.increaseViewSize",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "alt+shift+;",
+    "command": "workbench.action.decreaseViewSize",
+    "when": "terminalFocus",
+  },
+
+/***************************** 
+ * Blur Mode (very powerful and ergonomic)
+ ***************************** 
+   When you blur, you move out of any focus so editor will go out of focus. Here, you can execute any native vscode commands which are overridden by neovim
+   Another use case is that when you are not focussed on editor, alt+b, will instantly bring your focus to the last active editor. So if you are in file explorer, pressing alt+b will bring focus to the editor
+ *****************************/
+  {
+    "key": "alt+b",
+    "command": "workbench.action.blur"
+  },
+  {
+    "key": "alt+b",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "!editorFocus"
+  },
+
+
+/***************************** 
+ * Jupyter notebook fixes
+ *****************************/
+  // Fixing espace key quitting notebook cell when there are multiple cursors
+  // instead of removing multiple cursors
+    {
+      "key": "escape",
+      "command": "notebook.cell.quitEdit",
+      "when": "inputFocus && notebookEditorFocused && vim.active && !editorHasSelection && !editorHoverVisible && vim.mode == 'Normal' && !editorHasMultipleSelections"
+    },
+    {
+      "key": "escape",
+      "command": "-notebook.cell.quitEdit",
+      "when": "inputFocus && notebookEditorFocused && vim.active && !editorHasSelection && !editorHoverVisible && vim.mode == 'Normal'"
+    },
+    {
+      "key": "escape",
+      "command": "removeSecondaryCursors",
+      "when": "editorHasMultipleSelections"
+    },
+ 
+  // undo and redo overrides for jupyter notebook
+    {
+      "key": "u",
+      "command": "undo",
+      "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+      "key": "shift+u",
+      "command": "redo",
+      "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+  
+  // folding and unfolding code blocks
+    {
+      "key": "alt+[",
+      "command": "editor.fold",
+      "when": "inputFocus && editorFocus"
+    },
+    {
+      "key": "alt+]",
+      "command": "editor.unfold",
+      "when": "inputFocus && editorFocus"
+    },
+    {
+      "key": "alt+[",
+      "command": "notebook.fold",
+      "when": "notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'"
+    },
+    {
+      "key": "alt+]",
+      "command": "notebook.unfold",
+      "when": "notebookEditorFocused && !inputFocus && activeEditor == 'workbench.editor.notebook'"
+    },
+    {
+      "key": "alt+[",
+      "when": "notebookCellListFocused && !inputFocus && !notebookCellInputIsCollapsed && notebookCellType == 'code'",
+      "command": "notebook.cell.collapseCellInput"
+    },
+    {
+      "key": "alt+]",
+      "when": "notebookCellInputIsCollapsed && notebookCellListFocused && notebookCellType == 'code'",
+      "command": "notebook.cell.expandCellInput"
+    },
+
+/***************************** 
+ * Quick Open Commands
+ *****************************/
+  // vscode quick open commands
+    // Quick Open editor
+      {
+        "key": "alt+a o",
+        "command": "workbench.action.quickOpen"
+      },
+      {
+        // Quick Open editor
+        "key": "alt+a alt+o",
+        "command": "workbench.action.quickOpen"
+      },
+      
+    // Show recently open projects
+      {
+        "key": "alt+a r",
+        "command": "workbench.action.openRecent"
+      },
+      {
+        // Show recently open projects
+        "key": "alt+a alt+r",
+        "command": "workbench.action.openRecent"
+      },
+    
+    // Search for symbols
+      {
+        "key": "alt+a s",
+        "command": "workbench.action.gotoSymbol"
+      },
+      {
+        "key": "alt+a alt+s",
+        "command": "workbench.action.gotoSymbol"
+      },
+   
+    // Show currently active editor
+      {
+        "key": "alt+a e",
+        "command": "workbench.action.showAllEditors"
+      },
+      {
+        "key": "alt+a alt+e",
+        "command": "workbench.action.showAllEditors"
+      },
+    
+    // Show commands
+      {
+        "key": "alt+a p",
+        "command": "workbench.action.showCommands"
+      },
+      {
+        "key": "alt+a alt+p",
+        "command": "workbench.action.showCommands"
+      },
+    
+  // switching window utilities (if there are multiple windows of vscode you can switch as well)
+    {
+      "key": "alt+u",
+      "command": "workbench.action.quickSwitchWindow"
+    },
+    {
+      "key": "alt+j",
+      "command": "quickInput.next",
+      "when": "inQuickInput"
+    },
+    {
+      "key": "alt+k",
+      "command": "quickInput.previous",
+      "when": "inQuickInput"
+    },
+  // Search in files (like telescope)
+    {
+      "key": "alt+a f", 
+      "command": "workbench.action.quickTextSearch"
+    },
+    {
+      "key": "alt+a alt+f", 
+      "command": "workbench.action.quickTextSearch"
+    },
+
+/***************************** 
+ * Navigating Dropdown windows
+ *****************************/
+  {
+    "key": "ctrl+n",
+    "command": "selectNextSuggestion",
+    "when": "editorTextFocus && suggestWidgetMultipleSuggestions && suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "selectPrevSuggestion",
+    "when": "editorTextFocus && suggestWidgetMultipleSuggestions && suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "selectNextCodeAction",
+    "when": "codeActionMenuVisible"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "selectPrevCodeAction",
+    "when": "codeActionMenuVisible"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+
+
+/************************ 
+ * Search and Replace
+ *************************/
+  {
+    "key": "ctrl+f",
+    "command": "actions.find",
+    "when": "editorFocus && editorIsOpen"
+  },
+  {
+    "key": "ctrl+f",
+    "command": "closeFindWidget",
+    "when": "editorFocus && editorIsOpen && findWidgetVisible"
+  },
+  {
+    "key": "ctrl+shift+f",
+    "command": "editor.action.startFindReplaceAction",
+    "when": "editorFocus && editorIsOpen"
+  },
+  {
+    "key": "ctrl+n",
+    "command": "editor.action.nextMatchFindAction",
+    "when": "editorFocus && findWidgetVisible"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "editor.action.previousMatchFindAction",
+    "when": "editorFocus && findWidgetVisible"
+  },
+
+
+/************************ 
+ * Panel Navigation
+ *************************/
+  // Toggle panel
+    {
+      "key": "alt+t",
+      "command": "workbench.action.focusPanel",
+      "when": "!panelFocus"
+    },
+    {
+      "key": "alt+t",
+      "command": "workbench.action.togglePanel",
+      "when": "panelFocus"
+    },
+
+  // Navigation within the panel
+    {
+      // Go to next panel
+      "key": "alt+o",
+      "command": "workbench.action.nextPanelView",
+      "when": "panelFocus"
+    },
+    {
+      // Go to previous panel
+      "key": "alt+i",
+      "command": "workbench.action.previousPanelView",
+      "when": "panelFocus"
+    },
+
+  // Managing terminal in panel
+    {
+      "key": "ctrl+shift+n",
+      "command": "workbench.action.terminal.new",
+      "when": "terminalIsOpen && terminalFocus"
+    },
+    {
+      "key": "ctrl+n",
+      "command": "workbench.action.terminal.focusNext",
+      "when": "terminalIsOpen && terminalFocus"
+    },
+    {
+      "key": "ctrl+p",
+      "command": "workbench.action.terminal.focusPrevious",
+      "when": "terminalIsOpen && terminalFocus"
+    },
+    {
+      "key": "alt+q",
+      "command": "workbench.action.terminal.kill",
+      "when": "terminalFocus"
+    },
+    {
+      "key": "alt+q",
+      "command": "workbench.action.terminal.killEditor",
+      "when": "terminalEditorFocus && terminalFocus && terminalHasBeenCreated || terminalEditorFocus && terminalFocus && terminalProcessSupported"
+    },
+
+
+/************************ 
+ * Sidebar Navigation
+ *************************/
+  // toggle sidebar visibility
+    {
+      "key": "alt+e",
+      "command": "workbench.action.toggleSidebarVisibility"
+    },
+  
+  // focuses on sidebar
+    {
+      "key": "alt+m h", 
+      "command": "workbench.action.focusSideBar",
+      "when": ""
+    }, 
+    {
+      "key": "alt+m alt+h", 
+      "command": "workbench.action.focusSideBar",
+      "when": ""
+    }, 
+
+  // Scroll through sidebar items
+    // scroll down
+      {
+        "key": "alt+m j", 
+        "command": "workbench.action.nextSidekBarView",
+        "when": "sideBarVisible"
+      }, 
+      {
+        "key": "alt+m alt+j", 
+        "command": "workbench.action.nextSideBarView",
+        "when": "sideBarVisible"
+      }, 
+    
+    // scroll up
+      {
+        "key": "alt+m k", 
+        "command": "workbench.action.previousSideBarView",
+        "when": "sideBarVisible"
+      }, 
+      {
+        "key": "alt+m alt+k", 
+        "command": "workbench.action.previousSideBarView",
+        "when": "sideBarVisible"
+      }, 
+
+  // File explorer commands
+    {
+      "key": "alt+f alt+e",
+      "command": "workbench.view.explorer"
+    },
+    {
+      "key": "n",
+      "command": "explorer.newFile",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "shift+n",
+      "command": "explorer.newFolder",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "x",
+      "command": "filesExplorer.cut",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "p",
+      "command": "filesExplorer.paste",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "c",
+      "command": "filesExplorer.copy",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "d",
+      "command": "deleteFile",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+    {
+      "key": "r",
+      "command": "renameFile",
+      "when": "filesExplorerFocus && !inputFocus"
+    },
+
+
+
+  // Commands for GIT window
+    {
+      "command": "workbench.scm.action.graph.viewChanges",
+      "key": "alt+shift+g"
+    },
+    {
+      "key": "alt+s",
+      "command": "git.stage",
+      "when": "!inputFocus && activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+    {
+      "key": "alt+u",
+      "command": "git.unstage",
+      "when": "!inputFocus && activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+    {
+      "key": "alt+shift+s",
+      "command": "git.stageAll",
+      "when": "!inputFocus && activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+    {
+      "key": "alt+shift+u",
+      "command": "git.unstageAll",
+      "when": "!inputFocus && activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+    {
+      "key": "alt+c",
+      "command": "git.commitAllSigned",
+      "when": "activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+    {
+      "key": "alt+p",
+      "command": "git.push",
+      "when": "activeViewlet == 'workbench.view.scm' && sideBarFocus"
+    },
+
+
+/**************************************
+* Editor and text manipulation commands
+***************************************/
+  // Undo and Redo 
+  {
+    "key": "u",
+    "command": "undo",
+    "when": "editorFocus && (neovim.mode == 'Normal' || neovim.mode == 'Visual')"
+  },
+  {
+    "key": "shift+u",
+    "command": "redo",
+    "when": "editorFocus && (neovim.mode == 'Normal' || neovim.mode == 'Visual')"
+  },
+  // Moving Lines Up and down
+    {
+      "key": "alt+k",
+      "command": "editor.action.moveLinesUpAction",
+      "when": "editorFocus"
+    },
+    {
+      "key": "alt+j",
+      "command": "editor.action.moveLinesDownAction",
+      "when": "editorFocus"
+    },
+
+  // Creating Cursors (works only with vscodevim extension but, not with vscode-neovim)
+    // {
+    //   "key": "shift+alt+k",
+    //   "command": "editor.action.insertCursorAbove"
+    // },
+    // {
+    //   "key": "shift+alt+j",
+    //   "command": "editor.action.insertCursorBelow"
+    // },
+
+  // copying line up and down
+    {
+      "key": "shift+alt+i",
+      "command": "editor.action.copyLinesDownAction"
+    },
+    {
+      "key": "shift+alt+o",
+      "command": "editor.action.copyLinesUpAction"
+    },
+
+
+/***********************
+* Hover card navigation
+************************/  
+  // show hover card
+    {
+      "key": "alt+h",
+      "command": "editor.action.showHover"
+      // "when": "!editorHoverVisible && !editorHoverFocused"
+    },
+  // focussing in and out of the hover card
+    {
+      // i key will cause you to "insert" into hover card so that you can navigate in it
+      "key": "i",
+      "command": "editor.action.showHover",
+      "when": "editorHoverVisible && !editorHoverFocused"
+    },
+    {
+      // i key will cause you to exit the hover card so that you can get back to coding
+      "key": "i",
+      "command": "editor.action.hideHover",
+      "when": "editorHoverVisible && editorHoverFocused"
+    },
+  // Navigation inside hover card (after focussing into it)
+    {
+      "key": "j",
+      "command": "editor.action.scrollDownHover",
+      "when": "editorHoverFocused"
+    },
+    {
+      "key": "k",
+      "command": "editor.action.scrollUpHover",
+      "when": "editorHoverFocused"
+    },
+    {
+      "key": "h",
+      "command": "editor.action.scrollLeftHover",
+      "when": "editorHoverFocused"
+    },
+    {
+      "key": "l",
+      "command": "editor.action.scrollRightHover",
+      "when": "editorHoverFocused"
+    },
+
+
+/**************
+* LSP Commands
+**************/
+  // reveal definition
+    {
+      "key": "alt+g d",
+      "command": "editor.action.revealDefinition"
+    },
+    {
+      "key": "alt+g alt+d",
+      "command": "editor.action.revealDefinition"
+    },
+  // peek definition
+    {
+      "key": "alt+p d",
+      "command": "editor.action.peekDefinition"
+    },
+    {
+      "key": "alt+p alt+d",
+      "command": "editor.action.peekDefinition"
+    },
+  // go to implementation
+    {
+      "key": "alt+g i",
+      "command": "editor.action.goToImplementation"
+    },
+    {
+      "key": "alt+g alt+i",
+      "command": "editor.action.goToImplementation"
+    },
+  // peek implementation
+    {
+      "key": "alt+p i",
+      "command": "editor.action.peekImplementation"
+    },
+    {
+      "key": "alt+p alt+i",
+      "command": "editor.action.peekImplementation"
+    },
+  // go to type definition
+    {
+      "key": "alt+g t",
+      "command": "editor.action.goToTypeDefinition"
+    },
+    {
+      "key": "alt+g alt+t",
+      "command": "editor.action.goToTypeDefinition"
+    },
+  // peek tpe definition
+    {
+      "key": "alt+p t",
+      "command": "editor.action.peekTypeDefinition"
+    },
+    {
+      "key": "alt+p alt+t",
+      "command": "editor.action.peekTypeDefinition"
+    },
+  // go to references
+    {
+      "key": "alt+g r",
+      "command": "editor.action.goToReferences"
+    },
+    {
+      "key": "alt+g alt+r",
+      "command": "editor.action.goToReferences"
+    },
+
+  // Support for Jupyter Notebook 
+    {
+      "key": "alt+j",
+      "command": "notebook.cell.moveDown",
+      "when": "notebookEditorFocused && !inputFocus"
+    },
+    {
+      "key": "alt+k",
+      "command": "notebook.cell.moveUp",
+      "when": "notebookEditorFocused && !inputFocus"
+    },
+    {
+      "key": "shift+j",
+      "command": "list.expandSelectionDown",
+      "when": "listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused"
+    },
+    {
+      "key": "shift+k",
+      "command": "list.expandSelectionUp",
+      "when": "listFocus && listSupportsMultiselect && !inputFocus && !treestickyScrollFocused"
+    },
+
+/***************************
+* Navigation and controlling editors
+***************************/
+  // closing editors
+    {
+      "key": "alt+q",
+      "command": "workbench.action.closeActiveEditor", 
+      "when": "!terminalEditorFocus && !terminalFocus"
+    
+    },
+    {
+      "key": "alt+shift+q",
+      "command": "workbench.action.closeEditorsInGroup",
+      "when": "!terminalEditorFocus && !terminalFocus"
+    },
+
+  // Navigating through tabs in an editor group
+    {
+      "key": "alt+i",
+      "command": "workbench.action.previousEditorInGroup",
+      "when": "!panelFocus"
+    },
+    {
+      "key": "alt+o",
+      "command": "workbench.action.nextEditorInGroup",
+      "when": "!panelFocus"
+    },
+  
+  // focussing on different editor groups (editor splits)
+    {
+      "key": "alt+f alt+h",
+      "command": "workbench.action.focusLeftGroup"
+    },
+    {
+      "key": "alt+f alt+j",
+      "command": "workbench.action.focusBelowGroup"
+    },
+    {
+      "key": "alt+f alt+k",
+      "command": "workbench.action.focusAboveGroup"
+    },
+    {
+      "key": "alt+f alt+l",
+      "command": "workbench.action.focusRightGroup"
+    },
+    {
+      "key": "alt+f h",
+      "command": "workbench.action.focusLeftGroup"
+    },
+    {
+      "key": "alt+f j",
+      "command": "workbench.action.focusBelowGroup"
+    },
+    {
+      "key": "alt+f k",
+      "command": "workbench.action.focusAboveGroup"
+    },
+    {
+      "key": "alt+f l",
+      "command": "workbench.action.focusRightGroup"
+    },
+
+  // Moving editor to different groups
+    {
+      "key": "alt+d alt+h",
+      "command": "workbench.action.moveEditorToLeftGroup"
+    },
+    {
+      "key": "alt+d alt+j",
+      "command": "workbench.action.moveEditorToBelowGroup"
+    },
+    {
+      "key": "alt+d alt+k",
+      "command": "workbench.action.moveEditorToAboveGroup"
+    },
+    {
+      "key": "alt+d alt+l",
+      "command": "workbench.action.moveEditorToRightGroup"
+    },
+    {
+      "key": "alt+d h",
+      "command": "workbench.action.moveEditorToLeftGroup"
+    },
+    {
+      "key": "alt+d j",
+      "command": "workbench.action.moveEditorToBelowGroup"
+    },
+    {
+      "key": "alt+d k",
+      "command": "workbench.action.moveEditorToAboveGroup"
+    },
+    {
+      "key": "alt+d l",
+      "command": "workbench.action.moveEditorToRightGroup"
+    },
+  // moving terminal
+    {
+      "key": "alt+shift+t j",
+      "command": "workbench.action.terminal.moveToTerminalPanel", 
+      "when": "terminalFocus && terminalEditorFocus"
+    },
+    {
+      "key": "alt+shift+t k",
+      "command": "workbench.action.terminal.moveToEditor",
+      "when": "terminalFocus"
+    },
+
+  // centering editors (doesn't really works in jupyter notebooks)
+    // {
+    //   "key": "z z",
+    //   "command": "center-editor-window.center",
+    //   "when": "!inputFocus && (vim == 'Normal' || vim.mode == 'Visual')"
+    // },
+
+
+  // Splitting editor
+    {
+      "key": "alt+s s",
+      "command": "workbench.action.splitEditor",
+      "when": "editorFocus"
+    },
+    {
+      "key": "alt+s alt+s",
+      "command": "workbench.action.splitEditor",
+      "when": "editorFocus"
+    },
+  
+  // Moving editor withing a group
+  {
+    "key": "alt+l", 
+    "command": "workbench.action.moveEditorRightInGroup",
+    "when": "editorFocus"
+  }, 
+  {
+    "key": "alt+shift+l", 
+    "command": "workbench.action.moveEditorLeftInGroup",
+    "when": "editorFocus"
+  }, 
+
+
+
+/**************************
+* Copilot specific commands
+***************************/
+    {
+      "key": "shift+alt+e",
+      "command": "workbench.action.chat.toggle",
+      "when": "config.chat.agent.enabled && !chatSetupDisabled && !chatSetupHidden"
+    },
+
+/**************************
+* Scrolling
+***************************/
+    // {
+    //   "key": "",
+    //   "command": "scrollLineUp",
+    //   "when": "config.chat.agent.enabled && !chatSetupDisabled && !chatSetupHidden"
+    // },
+/*************************
+* View Picker
+**************************/
+    {
+      "key": "alt+v",
+      "command": "workbench.action.openView"
+    },
+    {
+      "key": "alt+shift+v",
+      "command": "workbench.action.splitEditorDown"
+    }, 
+    {
+      "key": "alt+shift+w",
+      "command": "views.moveViewLeft"
+    }
+]
