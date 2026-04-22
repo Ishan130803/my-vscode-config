@@ -1,0 +1,442 @@
+{
+	"code-runner.runInTerminal": true,
+	"C_Cpp.default.cppStandard": "c++20",
+	"C_Cpp.default.cStandard": "c17",
+	"editor.fontFamily": "\"Cascadia Code\",\"0xProto Nerd Font\",\"Fira Code\"",
+	"terminal.integrated.enableMultiLinePasteWarning": "never",
+	"code-runner.executorMap": {
+		"javascript": "node",
+		"java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+		"c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"zig": "zig run",
+		"cpp": "cd $dir && mkdir -f bin && g++ $fileName -o ./bin/$fileNameWithoutExt && cd bin && $dir$fileNameWithoutExt",
+		"objective-c": "cd $dir && gcc -framework Cocoa $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"php": "php",
+		"python": "python -u",
+		"perl": "perl",
+		"perl6": "perl6",
+		"ruby": "ruby",
+		"go": "go run",
+		"lua": "lua",
+		"groovy": "groovy",
+		"powershell": "powershell -ExecutionPolicy ByPass -File",
+		"bat": "cmd /c",
+		"shellscript": "bash",
+		"fsharp": "fsi",
+		"csharp": "cd $dir && dotnet run",
+		"vbscript": "cscript //Nologo",
+		"typescript": "ts-node",
+		"coffeescript": "coffee",
+		"scala": "scala",
+		"swift": "swift",
+		"julia": "julia",
+		"crystal": "crystal",
+		"ocaml": "ocaml",
+		"r": "Rscript",
+		"applescript": "osascript",
+		"clojure": "lein exec",
+		"haxe": "haxe --cwd $dirWithoutTrailingSlash --run $fileNameWithoutExt",
+		"rust": "cd $dir && rustc $fileName && $dir$fileNameWithoutExt",
+		"racket": "racket",
+		"scheme": "csi -script",
+		"ahk": "autohotkey",
+		"autoit": "autoit3",
+		"dart": "dart",
+		"pascal": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+		"d": "cd $dir && dmd $fileName && $dir$fileNameWithoutExt",
+		"haskell": "runghc",
+		"nim": "nim compile --verbosity:0 --hints:off --run",
+		"lisp": "sbcl --script",
+		"kit": "kitc --run",
+		"v": "v run",
+		"sass": "sass --style expanded",
+		"scss": "scss --style expanded",
+		"less": "cd $dir && lessc $fileName $fileNameWithoutExt.css",
+		"FortranFreeForm": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"fortran-modern": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"fortran_fixed-form": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"fortran": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		"sml": "cd $dir && sml $fileName",
+		"mojo": "mojo run",
+		"erlang": "escript",
+		"spwn": "spwn build",
+		"pkl": "cd $dir && pkl eval -f yaml $fileName -o $fileNameWithoutExt.yaml",
+		"gleam": "gleam run -m $fileNameWithoutExt"
+	},
+	"code-runner.executorMapByGlob": {
+		"pom.xml": "cd $dir && mvn clean package"
+	},
+	"code-runner.executorMapByFileExtension": {
+		".vb": "cd $dir && vbc /nologo $fileName && $dir$fileNameWithoutExt",
+		".vbs": "cscript //Nologo",
+		".scala": "scala",
+		".jl": "julia",
+		".cr": "crystal",
+		".ml": "ocaml",
+		".zig": "zig run",
+		".exs": "elixir",
+		".hx": "haxe --cwd $dirWithoutTrailingSlash --run $fileNameWithoutExt",
+		".rkt": "racket",
+		".scm": "csi -script",
+		".ahk": "autohotkey",
+		".au3": "autoit3",
+		".kt": "cd $dir && kotlinc $fileName -include-runtime -d $fileNameWithoutExt.jar && java -jar $fileNameWithoutExt.jar",
+		".kts": "kotlinc -script",
+		".dart": "dart",
+		".pas": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+		".pp": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+		".d": "cd $dir && dmd $fileName && $dir$fileNameWithoutExt",
+		".hs": "runhaskell",
+		".nim": "nim compile --verbosity:0 --hints:off --run",
+		".csproj": "dotnet run --project",
+		".fsproj": "dotnet run --project",
+		".lisp": "sbcl --script",
+		".kit": "kitc --run",
+		".v": "v run",
+		".vsh": "v run",
+		".sass": "sass --style expanded",
+		".cu": "cd $dir && nvcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+		".ring": "ring",
+		".sml": "cd $dir && sml $fileName",
+		".mojo": "mojo run",
+		".erl": "escript",
+		".spwn": "spwn build",
+		".pkl": "cd $dir && pkl eval -f yaml $fileName -o $fileNameWithoutExt.yaml",
+		".gleam": "gleam run -m $fileNameWithoutExt"
+	},
+	"workbench.startupEditor": "none",
+	"editor.fontLigatures": true,
+	"editor.stickyScroll.enabled": false,
+	"jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"],
+	"terminal.integrated.profiles.windows": {
+		"PowerShell": {
+			"source": "PowerShell",
+			"icon": "terminal-powershell"
+		},
+		"Command Prompt": {
+			"path": [
+				"${env:windir}\\Sysnative\\cmd.exe",
+				"${env:windir}\\System32\\cmd.exe"
+			],
+			"args": [],
+			"icon": "terminal-cmd"
+		},
+		"Git Bash": {
+			"source": "Git Bash"
+		},
+		"bash (MSYS2)": {
+			"path": "C:\\msys64\\usr\\bin\\bash.exe",
+			"args": ["--login", "-i"],
+			"env": {
+				"CHERE_INVOKING": "1"
+			}
+		}
+	},
+	"terminal.integrated.defaultProfile.windows": "PowerShell",
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"redhat.telemetry.enabled": false,
+	"vsicons.dontShowNewVersionMessage": true,
+	"workbench.editor.empty.hint": "hidden",
+	"python.createEnvironment.trigger": "off",
+	
+	"python.languageServer": "Pylance",
+	"python.analysis.typeCheckingMode": "standard",
+	
+	"editor.lineNumbers": "relative",
+	"editor.smoothScrolling": false,
+	"editor.cursorSmoothCaretAnimation": "off",
+	// Vim Options
+	"extensions.experimental.affinity": {
+		"vscodevim.vim": 1,
+		"asvetliakov.vscode-neovim": 1
+	},
+	"keyboard.dispatch": "keyCode",
+	"workbench.reduceMotion": true,
+	"editor.lineHeight": 19,
+	"editor.fontSize": 16.5,
+	"terminal.integrated.fontLigatures.enabled": true,
+	"window.density.editorTabHeight": "compact",
+	"window.titleBarStyle": "custom",
+	"window.menuBarVisibility": "compact",
+
+
+/////////////////////////////////////////////////////////////////////
+/// VSCode-vim Configuration 
+/////////////////////////////////////////////////////////////////////
+
+	"vim.foldfix": true,
+	"vim.leader": "<space>",
+	"vim.easymotion": true,
+	"vim.incsearch": true,
+	"vim.useSystemClipboard": true,
+	"vim.useCtrlKeys": true,
+	"vim.hlsearch": true,
+	
+	// status bar color controls
+	"vim.statusBarColorControl": true,
+	"vim.statusBarColors.commandlineinprogress": [
+		"#007acc",
+		"#ffffff"
+	],
+	"vim.statusBarColors.easymotionmode": [
+		"#007acc",
+		"#ffffff"
+	], 
+	"vim.statusBarColors.insert": [
+		"#005f44",
+		"#ffffff"
+	],
+	"vim.statusBarColors.easymotioninputmode": [
+		"#007acc",
+		"#ffffff"
+	],
+	"vim.statusBarColors.replace": [
+		"#00000",
+		"#ffffff"
+	],
+	"vim.statusBarColors.visual": [
+		"#5f00af",
+		"#ffffff"
+	],
+	"vim.statusBarColors.visualblock": [
+		"#86592d",
+		"#ffffff"
+	],
+	"vim.statusBarColors.visualline": [
+		"#005f87",
+		"#ffffff"
+	],
+	"vim.statusBarColors.normal": [
+		"#005f5f",
+		"#ffffff"
+	],
+	"vim.statusBarColors.searchinprogressmode": [
+		"#007acc",
+		"#ffffff"
+	],
+	"vim.statusBarColors.surroundinputmode": [
+		"#007acc",
+		"#ffffff"
+	],
+
+	"vim.insertModeKeyBindings": [
+		{
+			"before": ["j", "k"],
+			"after": ["<Esc>"]
+		}, 
+		// VSCode has a command for switching between groups:
+		// { "key": "ctrl+1", "command": "workbench.action.focusFirstEditorGroup" }
+	],
+	"vim.normalModeKeyBindings": [
+		{ "before": ["leader", "y"], "after": ["\"", "+", "y"] },
+		{ "before": ["leader", "p"], "after": ["\"", "+", "p"] },
+
+		// deleting one line using leader key x dd
+		{
+			"before": ["<leader>", "x"],
+			"after": ["d", "d"]
+		}
+	],
+
+	"vim.normalModeKeyBindingsNonRecursive": [
+		{
+			"before": ["<C-n>"],
+			"commands": [":nohl"]
+		},
+		{
+			"before": ["K"],
+			"commands": ["lineBreakInsert"],
+			"silent": true
+		},
+
+		// Indenting in Normal mode
+		{ "before": ["<"], "commands": ["editor.action.outdentLines"] },
+		{ "before": [">"], "commands": ["editor.action.indentLines"] },
+
+		// splits
+		{ "before": ["leader", "v"], "commands": [":vsplit"] },
+		{ "before": ["leader", "s"], "commands": [":split"] },
+
+		// undo and redo
+		{ "before": ["u"], "commands": ["undo"] },
+		{ "before": ["U"], "commands": ["redo"] },
+
+		// Join command
+		// { "before": ["leader", "J"], "commands": ["J"] }
+
+		//// Preventing copying to clipboard when deleting something
+		// { "before": ["d"], "after": ["\"", "_", "d"] },
+		// { "before": ["D"], "after": ["\"", "_", "D"] },
+		// { "before": ["c"], "after": ["\"", "_", "c"] },
+		// { "before": ["C"], "after": ["\"", "_", "C"] },
+		{ "before": ["x"], "after": ["\"", "_", "x"] },
+		{ "before": ["X"], "after": ["\"", "_", "X"] },
+		// { "before": ["d", "d"], "after": ["\"", "_", "d", "d"] },
+
+		// go to definition
+		{
+			"before": ["<leader>", "g", "d"],
+			"commands": ["editor.action.gotodefinition"]
+		},
+
+		// peek definition
+		{
+			"before": ["<leader>", "p", "d"],
+			"commands": ["editor.action.peekdefinition"]
+		},
+
+		// show definition preview hover
+		{
+			"before": ["<leader>", "h"],
+			"commands": ["editor.action.showdefinitionpreviewhover"]
+		},
+
+		// go to implementations
+		{
+			"before": ["<leader>", "i"],
+			"commands": ["editor.action.gotoimplementation"]
+		},
+
+		// peek implementations
+		{
+			"before": ["<leader>", "p", "i"],
+			"commands": ["editor.action.peekimplementation"]
+		},
+
+		// go to references
+		{
+			"before": ["<leader>", "r"],
+			"commands": ["editor.action.referencesearch.trigger"]
+		},
+
+		// go to type definition
+		{
+			"before": ["<leader>", "t"],
+			"commands": ["editor.action.gototypedefinition"]
+		},
+
+		// peek type definition
+		{
+			"before": ["<leader>", "p", "t"],
+			"commands": ["editor.action.peektypedefinition"]
+		}
+	],
+
+	"vim.highlightedyank.enable": true,
+
+	"vim.handleKeys": {
+		"<C-a>": false,
+		"<C-f>": false,
+		"<C-d>": false, 
+		"<C-c>": false
+	},
+
+	"vim.visualModeKeyBindings": [
+		{ "before": ["<"], "commands": ["editor.action.outdentLines"] },
+		{ "before": [">"], "commands": ["editor.action.indentLines"] },
+
+		// yanking and pasting in visual mode shortcut
+		{ "before": ["<leader>", "y"], "after": ["\"", "+", "y"] },
+		{ "before": ["<leader>", "p"], "after": ["\"", "+", "p"] }
+	],
+	 
+	// neovim integration
+	"vim.enableNeovim": true,
+	"vim.neovimPath": "C:/tools/neovim/nvim-win64/bin/nvim.exe",
+	"vim.neovimUseConfigFile": true,
+	"vim.neovimConfigPath": "C:/Users/Ishan/AppData/Local/nvim/init.lua",
+
+
+
+/////////////////////////////////////////////////////////////////////
+/// VSCode-Neovim Configuration 
+/////////////////////////////////////////////////////////////////////
+	"nvim-ui.nvimColorNormal": "#ffc600",
+    "nvim-ui.nvimColorInsert": "#D32F2F",
+    "nvim-ui.nvimColorVisual": "#673AB7",
+    "nvim-ui.nvimColorReplace": "#000",
+	"vscode-neovim.compositeKeys": {
+		"jk": {
+			"command": "vscode-neovim.escape"
+		}
+	}, 
+	"vscode-neovim.ctrlKeysForNormalMode": ["o","d", "i", "n", "p", "v"],
+	"vscode-neovim.statusLineSeparator": "|",
+	"vscode-neovim.highlightGroups.highlights": {
+		"IncSearch": {
+			"backgroundColor": "#ffcc00",
+			"foregroundColor": "#00000"
+		},
+		"CurSearch": {
+			"backgroundColor": "theme.editor.findMatchBackground"
+		},
+		"Search": {
+			"backgroundColor": "theme.editor.findMatchHighlightBackground"
+		},
+		"Substitute": {
+			"backgroundColor": "theme.editor.foreground",
+			"color": "theme.editor.background"
+		}
+	},
+// VScode-Neovim Configuration End //////////////////////////////////////////////
+
+	// To improve performance
+	"[jsonc]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"notebook.lineNumbers": "on",
+	"editor.cursorSurroundingLines": 8,
+	"workbench.colorCustomizations": {
+		"statusBar.background": "#007acc",
+		"statusBar.noFolderBackground": "#007acc",
+		"statusBar.debuggingBackground": "#007acc",
+		"statusBar.foreground": "#ffffff",
+		"statusBar.debuggingForeground": "#ffffff"
+	},
+	"editor.minimap.renderCharacters": false,
+	"editor.minimap.enabled": false,
+	"github.copilot.nextEditSuggestions.enabled": true,
+	"github.copilot.enable": {
+		"*": true,
+		"plaintext": false,
+		"markdown": true,
+		"scminput": false
+	},
+	"terminal.integrated.fontFamily": " \"0xProto Nerd Font\",\"Cascadia Code\",\"Fira Code\"",
+	"workbench.colorTheme": "One Monokai Darker",
+	"workbench.iconTheme": "vscode-icons",
+	"editor.tabSize": 2,
+	"chat.useAgentSkills": true,
+	"inlineChat.notebookAgent": true,
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"files.watcherExclude": {
+		"**/.bloop": true,
+		"**/.metals": true
+	},
+	"settingsSync.ignoredExtensions": [],
+	"liveServer.settings.donotShowInfoMsg": true,
+	"editor.accessibilitySupport": "off",
+	"eslint.options": {},
+	"js/ts.updateImportsOnFileMove.enabled": "always",
+	"makefile.configureOnOpen": true,
+	"chat.tools.urls.autoApprove": {
+		"https://docs.rs": true
+	},
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	
+}
